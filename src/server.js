@@ -15,6 +15,7 @@ const startServer = async () => {
     app.use(express.json());
     app.use(express.urlencoded({ extended: true })); //parse data submited from html form
     app.use("/auth", authRouter);
+    app.use("/movies", movieRouter);
     app.use("/watchlist", watchlistRouter);
     app.listen(PORT, () => {
       console.log(`running on port:${PORT}`);
@@ -25,5 +26,3 @@ const startServer = async () => {
 };
 
 startServer();
-
-//parsing req body

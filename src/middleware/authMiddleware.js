@@ -1,19 +1,6 @@
 import jwt from "jsonwebtoken";
-import { PrismaClient } from "@prisma/client";
-import { Pool } from "pg";
-import { PrismaPg } from "@prisma/adapter-pg";
+import { prisma } from "../config/db.js";
 import "dotenv/config";
-import { use } from "react";
-
-const pool = new Pool({
-  connectionString: process.env.DATABASE_URL,
-});
-
-const adapter = new PrismaPg(pool);
-
-const prisma = new PrismaClient({
-  adapter,
-});
 
 export const authMiddleware = async (req, res, next) => {
   console.log("auth mid...");
